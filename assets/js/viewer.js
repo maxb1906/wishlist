@@ -50,11 +50,15 @@ function illustration(themeId, index) {
   return el;
 }
 
-function visuel(item, themeId, index) {
+function visuel(item, themeId, index, carte) {
   if (!item.im) return illustration(themeId, index);
   const wrap = h('div', { class: 'visuel' });
-  const img = h('img', { alt: '', referrerpolicy: 'no-referrer', loading: 'lazy', decoding: 'async' });
-  img.addEventListener('error', () => wrap.replaceWith(illustration(themeId, index)), { once: true });
+  // Sans texte (v1.1), l'image est le seul contenu du cadeau : elle reçoit un texte alternatif.
+  const img = h('img', { alt: item.x ? '' : `Image du cadeau ${index + 1}`, referrerpolicy: 'no-referrer', loading: 'lazy', decoding: 'async' });
+  img.addEventListener('error', () => {
+    wrap.replaceWith(illustration(themeId, index));
+    if (!item.x) carte.append(h('p', { class: 'texte indisponible', text: 'Image indisponible : demande à la personne ce que c’était !' }));
+  }, { once: true });
   img.src = item.im; // déjà validée : https uniquement
   wrap.append(img);
   return wrap;
@@ -112,13 +116,14 @@ async function main() {
 
     const carte = h('div', { class: 'carte', id: idCarte, tabindex: '-1', role: 'group', 'aria-label': `Cadeau ${num}`, hidden: true },
       h('p', { class: 'numero-carte', 'aria-hidden': 'true', text: `n° ${num}` }),
-      h('p', { class: 'texte', text: item.x }));
+      item.x ? h('p', { class: 'texte', text: item.x }) : null);
+    if (!item.x) carte.classList.add('sans-texte');
 
     const li = h('li', { class: 'case' }, boite, carte);
 
     const montrer = (focus) => {
       // L'image n'est demandée qu'à l'ouverture : rien n'est chargé (ni deviné) avant.
-      if (!carte.querySelector('.visuel, .illustration')) carte.prepend(visuel(item, themeId, index));
+      if (!carte.querySelector('.visuel, .illustration')) carte.prepend(visuel(item, themeId, index, carte));
       boite.hidden = true;
       boite.setAttribute('aria-expanded', 'true');
       carte.hidden = false;

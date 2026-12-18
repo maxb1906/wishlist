@@ -176,3 +176,6 @@ body.vue .page { max-width: 1040px; padding-top: 1.4rem; }
   .boite .dessin, .boite:hover .dessin, .boite:focus-visible .dessin { animation: none; }
   .carte.apparait { animation: fondu .3s ease both; }
 }
+
+/* v1.1 : cadeau avec image seule */
+.carte .texte.indisponible { font-weight: 500; font-style: italic; opacity: .8; font-size: .92rem; }

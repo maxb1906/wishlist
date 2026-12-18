@@ -72,6 +72,19 @@ test('liste maximale : 30 cadeaux, textes et images au maximum', async () => {
   assert.deepEqual(await decodeList(frag), liste);
 });
 
+test('v1.1 : cadeau avec image seule (aller-retour)', async () => {
+  const liste = { t: 'cadeau', ti: 'Envies', i: [{ im: 'https://example.com/a.jpg' }, { x: 'Un texte seul' }] };
+  assert.deepEqual(await decodeList(await encodeList(liste)), liste);
+});
+
+test('v1.1 : les liens v1.0 (texte obligatoire) restent lisibles', async () => {
+  // Lien produit par la v1.0 publiée le 18/12/2026, figé ici pour garantir la compatibilité.
+  const v10 = '1.Pcs9CgIxEIbhqwxfHTb9tNbaWYlF3B10ZPKjycrCkhN5DC8mi2D9vO-KBkbKYnBoCsY-kGltQpPQIX_eGyQwdiGqmcBBwacVCxjHRGOoj1kozJPmzSIYt9ZKZe9lCbGYDGOO_tcN93JFd__7khOZvp6Cfu5f';
+  const liste = await decodeList(v10);
+  assert.equal(liste.ti, 'Ma liste de Noël');
+  assert.ok(liste.i.every((it) => typeof it.x === 'string'));
+});
+
 test('base64url : aller-retour de tous les octets', () => {
   const bytes = new Uint8Array(256).map((_, k) => k);
   const text = toBase64Url(bytes);
@@ -160,6 +173,9 @@ test('liens trafiqués : contenus refusés par la validation', async () => {
     ['cadeaux pas en tableau', { ...base, i: { x: 'a' } }],
     ['trop de cadeaux', { ...base, i: Array.from({ length: LIMITS.items + 1 }, () => ({ x: 'a' })) }],
     ['texte vide', { ...base, i: [{ x: '' }] }],
+    ['texte vide avec image', { ...base, i: [{ x: ' ', im: 'https://e.com/a.jpg' }] }],
+    ['ni texte ni image', { ...base, i: [{}] }],
+    ['image seule invalide', { ...base, i: [{ im: 'javascript:alert(1)' }] }],
     ['texte trop long', { ...base, i: [{ x: 'x'.repeat(LIMITS.texte + 1) }] }],
     ['texte non texte', { ...base, i: [{ x: ['a'] }] }],
     ['cadeau null', { ...base, i: [null] }],

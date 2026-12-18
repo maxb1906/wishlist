@@ -4,7 +4,7 @@
 
 Wishlist est une petite page web gratuite, sans compte et sans serveur pour créer une liste de cadeaux et la partager par un lien :
 
-1. **Le créateur** écrit ses envies (un texte et, en option, l'adresse d'une image), choisit un thème (Noël, anniversaire, naissance, mariage, Saint-Valentin ou sans occasion) puis partage le lien (feuille de partage du téléphone, copie, WhatsApp, e-mail, QR code).
+1. **Le créateur** écrit ses envies (un texte, l’adresse d’une image, ou les deux : l’un des deux suffit), choisit un thème (Noël, anniversaire, naissance, mariage, Saint-Valentin ou sans occasion) puis partage le lien (feuille de partage du téléphone, copie, WhatsApp, e-mail, QR code).
 2. **Le destinataire** ouvre le lien et voit des boîtes cadeaux fermées. Il les ouvre une à une, dans l'ordre qu'il veut, pour découvrir chaque idée.
 
 👉 https://maxb1906.github.io/wishlist/

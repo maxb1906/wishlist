@@ -110,7 +110,7 @@ boutonAjouter.addEventListener('click', () => {
 
 const sectionItems = h('section', { class: 'bloc', 'aria-labelledby': 'titre-items' },
   h('h2', { id: 'titre-items' }, h('span', { class: 'etape', text: '3' }), 'Tes cadeaux ', compteurItems),
-  h('p', { class: 'aide', text: 'Pour chaque cadeau : quelques mots et, si tu veux, l’adresse d’une image.' }),
+  h('p', { class: 'aide', text: 'Pour chaque cadeau : quelques mots, l’adresse d’une image, ou les deux. L’un des deux suffit.' }),
   listeItems,
   boutonAjouter,
   h('details', { class: 'astuce' },
@@ -300,9 +300,9 @@ function rendreItem(item, index) {
           changement();
           statut.textContent = `Cadeau ${num} supprimé.`;
         }))),
-    h('div', { class: 'champ' }, h('label', { for: idTexte, text: 'Ce que tu aimerais' }), texte, compte),
+    h('div', { class: 'champ' }, h('label', { for: idTexte }, 'Ce que tu aimerais ', h('span', { class: 'optionnel', text: '(ou seulement une image)' })), texte, compte),
     h('div', { class: 'champ' },
-      h('label', { for: idImage }, 'Image ', h('span', { class: 'optionnel', text: '(optionnel, adresse en https://)' })),
+      h('label', { for: idImage }, 'Image ', h('span', { class: 'optionnel', text: '(ou seulement un texte ; adresse en https://)' })),
       image),
     zone);
 }

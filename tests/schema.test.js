@@ -79,15 +79,31 @@ test('brouillon : lignes vides ignorées, textes nettoyés, titre par défaut', 
 
 test('brouillon : erreurs bloquantes', () => {
   assert.deepEqual(buildList({ t: 'noel', i: [] }).erreurs, ['Ajoute au moins un cadeau.']);
-  const r = buildList({ t: 'noel', i: [{ x: '', im: 'https://e.com/a.jpg' }, { x: 'a', im: 'http://e.com/a.jpg' }] });
+  const r = buildList({ t: 'noel', i: [{ x: '', im: 'https://e.com/a.jpg' }, { x: 'a', im: 'http://e.com/a.jpg' }, { x: '', im: 'pas une adresse' }] });
   assert.equal(r.liste, null);
-  assert.equal(r.erreurs.length, 3);
-  assert.match(r.erreurs[0], /Cadeau 1/);
-  assert.match(r.erreurs[1], /Cadeau 2/);
+  assert.deepEqual(r.erreurs.map((e) => e.slice(0, 9)), ['Cadeau 2 ', 'Cadeau 3 ']);
+  assert.match(r.erreurs[0], /adresse d’image/);
   const trop = buildList({ t: 'noel', i: Array.from({ length: 31 }, () => ({ x: 'a' })) });
   assert.ok(trop.erreurs.some((e) => /30 cadeaux/.test(e)));
   const long = buildList({ t: 'noel', m: 'x'.repeat(201), i: [{ x: 'a' }] });
   assert.ok(long.erreurs.some((e) => /message/.test(e)));
+});
+
+test('v1.1 : texte seul, image seule ou les deux suffisent', () => {
+  const { liste, erreurs } = buildList({
+    t: 'noel',
+    i: [
+      { x: 'Un livre', im: '' },
+      { x: '  ', im: 'https://e.com/pull.jpg?utm_source=a' },
+      { x: 'Un jeu', im: 'https://e.com/jeu.png' },
+    ],
+  });
+  assert.deepEqual(erreurs, []);
+  assert.deepEqual(liste.i, [
+    { x: 'Un livre' },
+    { im: 'https://e.com/pull.jpg' },
+    { x: 'Un jeu', im: 'https://e.com/jeu.png' },
+  ]);
 });
 
 test('brouillon : thème inconnu → « Sans occasion »', () => {

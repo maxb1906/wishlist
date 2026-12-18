@@ -53,12 +53,13 @@ export function validateList(data) {
   if (data.m && data.m.trim()) out.m = data.m;
   out.i = data.i.map((item) => {
     if (!isPlainObject(item) || !onlyKeys(item, ['x', 'im'])) fail('cadeau mal formé');
-    if (!isStr(item.x) || !item.x.trim() || item.x.length > LIMITS.texte) fail('texte d’un cadeau');
-    const clean = { x: item.x };
-    if (item.im !== undefined) {
-      if (!isSafeImageUrl(item.im)) fail('adresse d’image');
-      clean.im = item.im;
-    }
+    // v1.1 : texte OU image (au moins l'un des deux).
+    if (item.x !== undefined && (!isStr(item.x) || !item.x.trim() || item.x.length > LIMITS.texte)) fail('texte d’un cadeau');
+    if (item.im !== undefined && !isSafeImageUrl(item.im)) fail('adresse d’image');
+    if (item.x === undefined && item.im === undefined) fail('cadeau sans texte ni image');
+    const clean = {};
+    if (item.x !== undefined) clean.x = item.x;
+    if (item.im !== undefined) clean.im = item.im;
     return clean;
   });
   return out;
@@ -166,10 +167,11 @@ export function buildList(draft, theme) {
     const img = analyseImageUrl(it.im || '');
     if (!x && img.statut === 'vide') return; // ligne vide : ignorée
     const num = idx + 1;
-    if (!x) { erreurs.push(`Cadeau ${num} : écris ce que c’est.`); return; }
     if (x.length > LIMITS.texte) erreurs.push(`Cadeau ${num} : texte trop long (${LIMITS.texte} caractères max).`);
     if (img.statut === 'erreur') { erreurs.push(`Cadeau ${num} : adresse d’image à corriger (ou vide le champ).`); return; }
-    const item = { x };
+    // Texte seul, image seule ou les deux : chacun suffit.
+    const item = {};
+    if (x) item.x = x;
     if (img.statut === 'ok') item.im = img.url;
     items.push(item);
   });
