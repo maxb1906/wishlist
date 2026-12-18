@@ -1,0 +1,15 @@
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+.og {
+  position: relative; width: 1200px; height: 630px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 470px; align-items: center;
+  padding: 0 70px;
+  background: linear-gradient(160deg, var(--fond), var(--fond2));
+  color: var(--texte);
+}
+.og .decor { position: absolute; }
+.og-texte, .og-boites { position: relative; z-index: 1; }
+.og-marque { font-weight: 800; font-size: 34px; margin: 0 0 26px; letter-spacing: .02em; }
+.og-titre { font-size: 74px; line-height: 1.05; margin: 0 0 24px; }
+.og-sous-titre { font-size: 32px; color: var(--doux); margin: 0; }
+.og-boites { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; align-items: end; }
+.og-boites .dessin:first-child { grid-column: 1 / span 2; width: 62%; justify-self: center; }

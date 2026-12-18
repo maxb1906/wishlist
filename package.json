@@ -1,0 +1,12 @@
+{
+  "name": "wishlist",
+  "private": true,
+  "description": "Wishlist : crée une liste de cadeaux et partage-la par un lien. Statique, sans compte, sans serveur.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "node tools/serve.mjs",
+    "pages": "node tools/build-pages.mjs",
+    "og": "node tools/build-og.mjs"
+  }
+}
