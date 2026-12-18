@@ -111,13 +111,14 @@ async function main() {
     boite.style.setProperty('--i', index);
 
     const carte = h('div', { class: 'carte', id: idCarte, tabindex: '-1', role: 'group', 'aria-label': `Cadeau ${num}`, hidden: true },
-      visuel(item, themeId, index),
       h('p', { class: 'numero-carte', 'aria-hidden': 'true', text: `n° ${num}` }),
       h('p', { class: 'texte', text: item.x }));
 
     const li = h('li', { class: 'case' }, boite, carte);
 
     const montrer = (focus) => {
+      // L'image n'est demandée qu'à l'ouverture : rien n'est chargé (ni deviné) avant.
+      if (!carte.querySelector('.visuel, .illustration')) carte.prepend(visuel(item, themeId, index));
       boite.hidden = true;
       boite.setAttribute('aria-expanded', 'true');
       carte.hidden = false;
